@@ -1,5 +1,5 @@
-// SPDX-License-Identifier: Apache-2.0
-//! SigmaOS-llvm — SigmaOS llvm component inspired by Linux Mint / Omarchy / Arch Linux.
+// SPDX-License-Identifier: GPL-3.0-or-later
+//! SigmaOS-llvm — SigmaOS llvm component SigmaOS-native component
 //!
 //! udev/sysctl/sysusers/tmpfiles-style rule file: match+action tokens, fail-fast validation, deterministic render.
 //! Principles: single responsibility, fail-fast, defensive programming,
