@@ -145,6 +145,58 @@ impl RuleFile {
         }
     }
 
+    /// Parse rule-file text (one rule per line, `,`-separated
+    /// `KEY OP VALUE` tokens, `#` comments). Comparison operators
+    /// (`==`, `!=`, `>=`, `<=`, `>`, `<`, `!=`, `!*=`) produce match tokens;
+    /// assignment operators (`=`, `+=`, `:=`) produce action tokens.
+    /// Operators may abut the key/value (`KEY=="value"`) or be
+    /// whitespace-separated.
+    pub fn parse(text: &str) -> Result<Self, RuleError> {
+        let mut f = RuleFile::new();
+        // Join `\` line continuations first.
+        let mut logical = String::new();
+        for raw in text.lines() {
+            let line = raw.trim_end();
+            if let Some(stripped) = line.strip_suffix('\\') {
+                logical.push_str(stripped);
+                logical.push(' ');
+            } else {
+                logical.push_str(line);
+                logical.push('\n');
+            }
+        }
+        for raw in logical.lines() {
+            let line = strip_comment(raw).trim();
+            if line.is_empty() {
+                continue;
+            }
+            let mut any = false;
+            for tok in split_commas(line) {
+                let tok = tok.trim();
+                if tok.is_empty() {
+                    continue;
+                }
+                let (key, op, value) =
+                    split_token(tok).ok_or_else(|| RuleError::BadOperator(String::new()))?;
+                if !matches!(op.as_str(), "=" | "+=" | ":=") {
+                    f.on_match(&key, &op, value)?;
+                } else {
+                    f.do_action(&key, &op, value)?;
+                }
+                any = true;
+            }
+            if any {
+                f.end_rule()?;
+            }
+        }
+        Ok(f)
+    }
+
+    /// Iterate rules in file order.
+    pub fn rules(&self) -> impl Iterator<Item = &Rule> {
+        self.rules.iter()
+    }
+
     /// Number of rules.
     pub fn len(&self) -> usize {
         self.rules.len()
@@ -171,6 +223,65 @@ impl RuleFile {
         }
         out
     }
+}
+
+/// Remove a `#` comment outside quotes.
+fn strip_comment(line: &str) -> &str {
+    let mut in_s = false;
+    let mut in_d = false;
+    for (i, c) in line.char_indices() {
+        match c {
+            '\'' if !in_d => in_s = !in_s,
+            '"' if !in_s => in_d = !in_d,
+            '#' if !in_s && !in_d => return line[..i].trim_end(),
+            _ => {}
+        }
+    }
+    line
+}
+
+/// Split on commas outside quotes (`"a,b"` stays one token).
+fn split_commas(line: &str) -> Vec<&str> {
+    let mut out = Vec::new();
+    let mut start = 0;
+    let mut in_s = false;
+    let mut in_d = false;
+    for (i, c) in line.char_indices() {
+        match c {
+            '\'' if !in_d => in_s = !in_s,
+            '"' if !in_s => in_d = !in_d,
+            ',' if !in_s && !in_d => {
+                out.push(&line[start..i]);
+                start = i + 1;
+            }
+            _ => {}
+        }
+    }
+    out.push(&line[start..]);
+    out
+}
+
+/// Split one `KEY OP VALUE` token, tolerating missing whitespace
+/// (`SUBSYSTEM=="usb"`). The operator is the earliest occurrence of a
+/// known operator; the value keeps interior spaces and quotes.
+fn split_token(tok: &str) -> Option<(String, String, String)> {
+    // Longest operators first so `!=` wins over a hypothetical `!`.
+    const OPS: &[&str] = &[
+        "==", "!=", ">=", "<=", "*=", "!*=", ":=", "+=", "=~", "!~", "?=", ">", "<", "=", ":", "!",
+    ];
+    for (i, _) in tok.char_indices() {
+        for op in OPS {
+            if tok[i..].starts_with(op) {
+                let key = tok[..i].trim();
+                if key.is_empty() {
+                    return None;
+                }
+                let value = tok[i + op.len()..].trim();
+                return Some((key.to_string(), (*op).to_string(), value.to_string()));
+            }
+        }
+    }
+    None
 }
 
 #[cfg(test)]
