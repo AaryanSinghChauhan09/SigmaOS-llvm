@@ -67,7 +67,9 @@ pub struct RuleFile {
 
 impl RuleFile {
     /// Empty rule file.
-    pub fn new() -> Self { Self::default() }
+    pub fn new() -> Self {
+        Self::default()
+    }
 
     /// Ensure a rule is open to receive tokens.
     fn ensure_open(&mut self) {
@@ -92,34 +94,46 @@ impl RuleFile {
     }
 
     /// Add a match token to the last rule (or start one).
-    pub fn on_match(&mut self, key: &str, op: &str, value: impl Into<String>)
-        -> Result<(), RuleError>
-    {
+    pub fn on_match(
+        &mut self,
+        key: &str,
+        op: &str,
+        value: impl Into<String>,
+    ) -> Result<(), RuleError> {
         let v = value.into();
         Self::check(key, op, &v)?;
         self.ensure_open();
         self.rules.last_mut().unwrap().matches.push(Token {
-            key: key.to_string(), op: op.to_string(), value: v,
+            key: key.to_string(),
+            op: op.to_string(),
+            value: v,
         });
         Ok(())
     }
 
     /// Add an action token to the last rule.
-    pub fn do_action(&mut self, key: &str, op: &str, value: impl Into<String>)
-        -> Result<(), RuleError>
-    {
+    pub fn do_action(
+        &mut self,
+        key: &str,
+        op: &str,
+        value: impl Into<String>,
+    ) -> Result<(), RuleError> {
         let v = value.into();
         Self::check(key, op, &v)?;
         self.ensure_open();
         self.rules.last_mut().unwrap().actions.push(Token {
-            key: key.to_string(), op: op.to_string(), value: v,
+            key: key.to_string(),
+            op: op.to_string(),
+            value: v,
         });
         Ok(())
     }
 
     /// Finish the current rule; fails if it has no tokens.
     pub fn end_rule(&mut self) -> Result<(), RuleError> {
-        if !self.open { return Err(RuleError::EmptyRule); }
+        if !self.open {
+            return Err(RuleError::EmptyRule);
+        }
         self.open = false;
         match self.rules.last() {
             Some(r) if r.matches.is_empty() && r.actions.is_empty() => {
@@ -132,10 +146,14 @@ impl RuleFile {
     }
 
     /// Number of rules.
-    pub fn len(&self) -> usize { self.rules.len() }
+    pub fn len(&self) -> usize {
+        self.rules.len()
+    }
 
     /// Whether empty.
-    pub fn is_empty(&self) -> bool { self.rules.is_empty() }
+    pub fn is_empty(&self) -> bool {
+        self.rules.is_empty()
+    }
 
     /// Render deterministic rule text, one rule per line.
     pub fn render(&self) -> String {
@@ -177,13 +195,19 @@ mod tests {
     #[test]
     fn bad_operator_fails() {
         let mut f = RuleFile::new();
-        assert!(matches!(f.on_match("K", "~~", "v"), Err(RuleError::BadOperator(_))));
+        assert!(matches!(
+            f.on_match("K", "~~", "v"),
+            Err(RuleError::BadOperator(_))
+        ));
     }
 
     #[test]
     fn empty_value_fails() {
         let mut f = RuleFile::new();
-        assert!(matches!(f.do_action("K", "=", " "), Err(RuleError::EmptyValue(_))));
+        assert!(matches!(
+            f.do_action("K", "=", " "),
+            Err(RuleError::EmptyValue(_))
+        ));
     }
 
     #[test]
@@ -201,18 +225,15 @@ mod tests {
         f.end_rule().unwrap();
         assert_eq!(f.render().lines().count(), 2);
     }
-
 }
 
 /// Backwards-compatible component handle (kept for existing callers/tests).
 #[derive(Debug, Default)]
-pub struct Component {
-    name: &'static str,
-}
+pub struct Component;
 
 impl Component {
     /// Create the component handle.
     pub fn new() -> Self {
-        Self { name: "SigmaOS Component" }
+        Self
     }
 }
