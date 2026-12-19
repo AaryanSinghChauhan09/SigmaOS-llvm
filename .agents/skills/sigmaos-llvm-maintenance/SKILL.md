@@ -1,6 +1,6 @@
 ---
 name: sigmaos-llvm-maintenance
-description: Maintain SigmaOS-llvm (system): SigmaOS SigmaOS-llvm
+description: "Maintain SigmaOS-llvm (system): SigmaOS SigmaOS-llvm"
 ---
 
 # SigmaOS-llvm Maintenance & Parity Skill
