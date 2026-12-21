@@ -3,7 +3,7 @@ name = "SigmaOS-llvm"
 tier = 2
 stability = "beta"
 language = "rust"
-description = "LLVM compiler toolchain component for SigmaOS."
+description = "systemd-style rule file parser - match+action tokens, fail-fast validation, deterministic render"
 upstream = []
 
 [contract]
