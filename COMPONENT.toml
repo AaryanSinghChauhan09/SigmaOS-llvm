@@ -7,7 +7,7 @@ description = "systemd-style rule file parser - match+action tokens, fail-fast v
 upstream = []
 
 [contract]
-provides = ["component"]
+provides = ["sigmaos-llvm"]
 depends_on = []
 
 [maturity]
