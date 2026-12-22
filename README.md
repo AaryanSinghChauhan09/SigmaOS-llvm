@@ -1,6 +1,6 @@
 # SigmaOS-llvm
 
-- **Description:** LLVM compiler toolchain component for SigmaOS.
+- **Description:** systemd-style rule file parser - match+action tokens, fail-fast validation, deterministic render
 - **Language:** rust · **Maturity:** Implemented
 - **Implementation:** Rust crate — 2 source file(s), ~486 non-empty LOC
 - **Tests:** `tests/` present

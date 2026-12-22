@@ -4,7 +4,7 @@
 
 ## 1. Current Working Status
 
-- **Description:** SigmaOS SigmaOS-llvm
+- **Description:** systemd-style rule file parser - match+action tokens, fail-fast validation, deterministic render
 - **Working State:** **Implemented & Tested**
 - **Component Metadata:** Name `SigmaOS-llvm` · Version `0.1.0` · Kind `compiler_toolchain` · Category `Compilers`
 - **Declared Maturity:** `Implemented` | **Active Registry (`COMPONENTS-ACTIVE.toml`):** No
