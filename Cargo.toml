@@ -3,7 +3,7 @@ name = "sigmaos_llvm"
 version = "0.1.0"
 edition = "2021"
 license = "GPL-3.0-or-later"
-description = "SigmaOS llvm component SigmaOS-native component"
+description = "systemd-style rule file parser - match+action tokens, fail-fast validation, deterministic render"
 
 [lib]
 name = "sigmaos_llvm"
