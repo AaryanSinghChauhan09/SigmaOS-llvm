@@ -4,7 +4,7 @@ SigmaOS SigmaOS-llvm
 
 ## Component contract
 
-- **Provides:** component
+- **Provides:** `sigmaos-llvm`
 - **Maturity:** Implemented
 - **Language:** rust
 
