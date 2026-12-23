@@ -4,6 +4,7 @@ tier = 2
 stability = "beta"
 language = "rust"
 description = "systemd-style rule file parser - match+action tokens, fail-fast validation, deterministic render"
+license = "GPL-3.0-or-later"
 upstream = []
 
 [contract]
