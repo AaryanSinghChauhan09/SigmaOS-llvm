@@ -284,6 +284,17 @@ fn split_token(tok: &str) -> Option<(String, String, String)> {
     None
 }
 
+/// Backwards-compatible component handle (kept for existing callers/tests).
+#[derive(Debug, Default)]
+pub struct Component;
+
+impl Component {
+    /// Create the component handle.
+    pub fn new() -> Self {
+        Self
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -335,16 +346,5 @@ mod tests {
         f.do_action("B", "=", "2").unwrap();
         f.end_rule().unwrap();
         assert_eq!(f.render().lines().count(), 2);
-    }
-}
-
-/// Backwards-compatible component handle (kept for existing callers/tests).
-#[derive(Debug, Default)]
-pub struct Component;
-
-impl Component {
-    /// Create the component handle.
-    pub fn new() -> Self {
-        Self
     }
 }
