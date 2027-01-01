@@ -89,7 +89,7 @@ Section: utils
 Priority: optional
 Depends: libc6
 Description: systemd-style rule file parser - match+action tokens, fail-fast validation, deterministic render
- systemd-style rule file parser - match+action tokens, fail-fast validation, deterministic render
+ SigmaOS component: systemd-style rule file parser - match+action tokens, fail-fast validation, deterministic render
 CTL
 
 PKG_DESC="$(sed -n 's/^Description: //p' "${STAGE}/DEBIAN/control" | head -1)"
