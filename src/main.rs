@@ -1,3 +1,5 @@
+#![forbid(unsafe_code)]
+
 //! SigmaOS-llvm — udev/sysctl-style rule file tool.
 //!
 //! Commands:
