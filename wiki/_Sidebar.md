@@ -1,6 +1,7 @@
 ## SigmaOS-llvm
 
 - [Home](Home.md)
+- [Development-Plan](Development-Plan.md) — SigmaOS-llvm — Development Plan
 - [llvm_Wiki](llvm_Wiki.md) — SigmaOS-llvm Component Wiki
 
 ## Fleet
